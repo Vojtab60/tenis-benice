@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#201817">
   <title>Dárkové poukazy na tenisové tréninky | Vojtěch Burian</title>
-  <meta name="description" content="Darujte tenisový trénink v Praze, Říčanech a okolí. Vyberte 1, 3, 5 nebo vlastní počet lekcí s Vojtou Burianem. Dárkový poukaz dostanete e-mailem v PDF.">
+  <meta name="description" content="Darujte tenisový trénink v Praze, Říčanech a okolí. Domluvte si počet lekcí s Vojtou Burianem. Dárkový poukaz dostanete e-mailem v PDF.">
   <link rel="canonical" href="https://tenisburian.cz/darkove-poukazy/">
   <meta property="og:title" content="Dárkové poukazy na tenisové tréninky | Vojtěch Burian">
   <meta property="og:description" content="Darujte tenisový trénink v Praze, Říčanech a okolí. Vyberte počet lekcí podle svého přání.">
@@ -23,8 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=14">
-  <link rel="stylesheet" href="poukazy.css?v=3">
-  <script type="module" src="poukazy.js?v=2"></script>
+  <link rel="stylesheet" href="poukazy.css?v=4">
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -35,7 +34,6 @@
         <a href="../">Úvod</a>
         <a href="./" aria-current="page">Dárkové poukazy</a>
       </nav>
-      <a class="header-contact" href="#objednavka">Objednat <span aria-hidden="true">↓</span></a>
     </div>
   </header>
 
@@ -47,7 +45,7 @@
           <h1 id="voucher-title">Darujte tenis.<br><em>Darujte zážitek.</em></h1>
           <p class="intro">Dárkový poukaz na tenisové tréninky je ideálním dárkem k narozeninám, Vánocům nebo jakékoliv jiné příležitosti. Počet tréninků si můžete zvolit podle vlastního přání.</p>
           <p>Tenisové tréninky v Benicích, Praze, Říčanech a okolí.</p>
-          <a class="button outline" href="#vyber">Vybrat počet tréninků <span aria-hidden="true">↓</span></a>
+          <a class="button outline" id="objednavka" href="mailto:vojta.burian@gmail.com?subject=Popt%C3%A1vka%20d%C3%A1rkov%C3%A9ho%20poukazu">Poptat dárkový poukaz <span aria-hidden="true">↗</span></a>
         </div>
 
         <figure class="voucher-preview" aria-labelledby="voucher-caption">
@@ -72,177 +70,6 @@
             </div>
           </div>
         </figure>
-      </div>
-    </section>
-
-    <section class="voucher-options section" id="vyber" aria-labelledby="options-title">
-      <div class="wrap">
-        <h2 id="options-title">Vyberte počet tréninků</h2>
-        <p class="intro">Jeden trénink trvá 60 minut.</p>
-        <fieldset class="voucher-categories" aria-controls="voucher-prices voucher-court-terms">
-          <legend>Kategorie obdarovaného</legend>
-          <div class="voucher-category-grid">
-            <label><input type="radio" name="voucher-category" value="junior" checked><span>Dítě nebo junior do 18 let</span></label>
-            <label><input type="radio" name="voucher-category" value="clen"><span>Dospělý – člen Park Holiday</span></label>
-            <label><input type="radio" name="voucher-category" value="neclen"><span>Dospělý – bez členství</span></label>
-          </div>
-        </fieldset>
-        <div class="voucher-options-grid" id="voucher-prices">
-          <article class="voucher-option">
-            <h3>1 trénink</h3>
-            <p>Ideální první zkušenost s tenisem.</p>
-            <strong class="voucher-price" data-price="1">950 Kč</strong>
-            <a class="button outline" href="?pocet=1#objednavka" data-count="1" aria-label="Vybrat 1 trénink">Vybrat <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="voucher-option">
-            <h3>3 tréninky</h3>
-            <p>Prostor pro osvojení základů nebo zlepšení techniky.</p>
-            <strong class="voucher-price" data-price="3">2 850 Kč</strong>
-            <a class="button outline" href="?pocet=3#objednavka" data-count="3" aria-label="Vybrat 3 tréninky">Vybrat <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="voucher-option">
-            <h3>5 tréninků</h3>
-            <p>Více času na rozvoj tenisových dovedností.</p>
-            <strong class="voucher-price" data-price="5">4 750 Kč</strong>
-            <a class="button outline" href="?pocet=5#objednavka" data-count="5" aria-label="Vybrat 5 tréninků">Vybrat <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="voucher-option">
-            <h3>Vlastní počet tréninků</h3>
-            <p>Poukaz podle vašeho přání.</p>
-            <strong class="voucher-price" data-price="vlastni">950 Kč/h</strong>
-            <a class="button outline" href="?pocet=vlastni#objednavka" data-count="vlastni" aria-label="Zvolit vlastní počet tréninků">Vybrat <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <div class="voucher-court-terms" id="voucher-court-terms">
-          <h3>Místo tréninku a pronájem kurtu</h3>
-          <p>Poukaz není vázaný na konkrétní areál. Místo i termín tréninku domluvíme individuálně.</p>
-          <div aria-live="polite">
-            <p data-court="junior">Tréninky mohou probíhat v Park Holiday v Benicích nebo v jiném areálu v Praze, Říčanech a okolí. V Park Holiday je kurt zahrnutý v ceně a členství není nutné. V ostatních areálech se kurt hradí zvlášť.</p>
-            <p data-court="clen" hidden>Tréninky mohou probíhat v Park Holiday v Benicích dle podmínek členství nebo v jiném areálu po předchozí domluvě. V ostatních areálech se kurt hradí zvlášť.</p>
-            <p data-court="neclen" hidden>Tréninky probíhají po domluvě v tenisovém areálu v Praze, Říčanech nebo okolí. Pronájem kurtu není zahrnutý v základní ceně poukazu.</p>
-          </div>
-          <p>U všech kategorií je možné po domluvě vystavit poukaz včetně pronájmu kurtu.</p>
-        </div>
-        <noscript><p>Ceny pro dospělé vám sdělím <a href="mailto:vojta.burian@gmail.com">e-mailem</a>. Přepínač kategorií a objednávka vyžadují JavaScript.</p></noscript>
-      </div>
-    </section>
-
-    <section class="voucher-order section" id="objednavka" aria-labelledby="order-title">
-      <div class="wrap voucher-order-grid">
-        <div>
-          <h2 id="order-title">Jak objednávka probíhá</h2>
-          <ol class="voucher-steps">
-            <li>Vyberete si počet tenisových tréninků.</li>
-            <li>Vyplníte objednávkový formulář.</li>
-            <li>Obdržíte platební údaje e-mailem.</li>
-            <li>Po zaplacení vám zašlu dárkový poukaz v PDF, který si můžete vytisknout nebo předat elektronicky.</li>
-          </ol>
-          <ul class="voucher-benefits" aria-label="Výhody dárkových poukazů">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h4"/></svg>Platnost 12 měsíců od vystavení</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Elektronické doručení v PDF</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2"/><path d="M2 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-5h2a4 4 0 0 1 4 4v1"/></svg>Pro děti i dospělé</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h5v-5h5V8h5V3m2 15h1M3 21h18"/></svg>Pro začátečníky i pokročilé</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a4 4 0 0 1 7-2l2 4a4 4 0 1 0 0-4l-2 4a4 4 0 0 1-7-2Z"/></svg>Libovolný počet tréninků</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Místo a termín dle domluvy</li>
-          </ul>
-        </div>
-
-        <div class="voucher-order-panel">
-          <form class="contact-form voucher-form" id="voucher-form" action="https://formspree.io/f/mgakdqbj" method="post" aria-labelledby="voucher-form-title" hidden>
-            <h3 id="voucher-form-title" tabindex="-1">Objednávka dárkového poukazu</h3>
-            <label for="voucher-name">Jméno a příjmení objednatele</label>
-            <input id="voucher-name" name="jmeno" autocomplete="name" maxlength="100" required>
-            <label for="voucher-email">E-mail</label>
-            <input id="voucher-email" type="email" name="email" autocomplete="email" maxlength="254" required>
-            <label for="voucher-phone">Telefonní číslo <span class="optional">(nepovinné)</span></label>
-            <input id="voucher-phone" type="tel" name="phone" autocomplete="tel" maxlength="40">
-            <label for="voucher-recipient">Jméno obdarovaného <span class="optional">(nepovinné)</span></label>
-            <input id="voucher-recipient" name="obdarovany" maxlength="100">
-            <label for="voucher-category">Kategorie obdarovaného</label>
-            <select id="voucher-category" name="kategorie_obdarovaneho" required>
-              <option value="junior">Dítě nebo junior do 18 let</option>
-              <option value="clen">Dospělý – člen Park Holiday</option>
-              <option value="neclen">Dospělý – bez členství</option>
-            </select>
-            <label for="voucher-count">Počet tréninků</label>
-            <select id="voucher-count" name="pocet_treninku" required>
-              <option value="">Vyberte počet tréninků</option>
-              <option value="1">1 trénink</option>
-              <option value="3">3 tréninky</option>
-              <option value="5">5 tréninků</option>
-              <option value="vlastni">Vlastní počet tréninků</option>
-            </select>
-            <div id="voucher-custom" class="voucher-custom" hidden>
-              <label for="voucher-custom-count">Zadejte počet tréninků</label>
-              <input id="voucher-custom-count" type="number" min="1" max="9007199254740991" step="1" inputmode="numeric" disabled>
-            </div>
-            <label for="voucher-location">Preferovaný tenisový areál nebo lokalita <span class="optional">(nepovinné)</span></label>
-            <input id="voucher-location" name="preferovana_lokalita" maxlength="160">
-            <label class="voucher-checkbox" for="voucher-rental">
-              <input id="voucher-rental" type="checkbox" name="vcetne_pronajmu_kurtu" aria-controls="voucher-rental-note">
-              <span>Mám zájem o poukaz včetně pronájmu kurtu</span>
-            </label>
-            <p class="voucher-rental-note" id="voucher-rental-note" aria-live="polite" hidden>Celkovou cenu včetně pronájmu kurtu vám potvrdím individuálně podle zvoleného tenisového areálu. V Park Holiday mají děti a junioři do 18 let kurt již zahrnutý v ceně.</p>
-            <label for="voucher-note">Poznámka <span class="optional">(nepovinné)</span></label>
-            <textarea id="voucher-note" name="zprava" rows="3" maxlength="1200"></textarea>
-            <input type="hidden" name="subject" value="Dárkový poukaz na tenis – Vojtěch Burian">
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-            <div class="voucher-summary" aria-labelledby="voucher-summary-title">
-              <h4 id="voucher-summary-title">Souhrn objednávky</h4>
-              <dl>
-                <div><dt>Kategorie</dt><dd id="summary-category"></dd></div>
-                <div><dt>Počet tréninků</dt><dd id="summary-count"></dd></div>
-                <div><dt>Celková délka</dt><dd id="summary-duration"></dd></div>
-                <div id="summary-location-row" hidden><dt>Preferovaná lokalita</dt><dd id="summary-location"></dd></div>
-                <div><dt>Pronájem kurtu</dt><dd id="summary-rental"></dd></div>
-                <div><dt>Platnost</dt><dd>12 měsíců od vystavení</dd></div>
-              </dl>
-              <div class="voucher-total" aria-live="polite" aria-atomic="true">
-                <span id="summary-price-label">Cena poukazu</span>
-                <strong id="summary-price"></strong>
-              </div>
-            </div>
-            <button class="button primary" type="submit"><span class="submit-label">Poptat dárkový poukaz</span> <span aria-hidden="true">↗</span></button>
-            <p class="form-status" role="status"></p>
-          </form>
-          <noscript>
-            <p>Pro zobrazení objednávkového formuláře zapněte JavaScript. O poukaz můžete požádat také <a href="mailto:vojta.burian@gmail.com?subject=Objedn%C3%A1vka%20d%C3%A1rkov%C3%A9ho%20poukazu">e-mailem</a>.</p>
-          </noscript>
-        </div>
-      </div>
-    </section>
-
-    <section class="voucher-faq section wrap" aria-labelledby="faq-title">
-      <h2 id="faq-title">Časté otázky</h2>
-      <div class="voucher-faq-list">
-        <details>
-          <summary>Kde mohu dárkový poukaz využít?</summary>
-          <p>Tréninky mohou probíhat v Praze, Říčanech a okolí. Konkrétní tenisový areál a termín společně domluvíme.</p>
-        </details>
-        <details>
-          <summary>Je pronájem kurtu zahrnut v ceně?</summary>
-          <p>Pro děti a juniory do 18 let je pronájem kurtu v Park Holiday v Benicích zahrnut v ceně. U dospělých členů Park Holiday záleží na podmínkách členství. V ostatních tenisových areálech se pronájem kurtu hradí zvlášť, pokud není předem sjednán kompletní poukaz včetně kurtu.</p>
-        </details>
-        <details>
-          <summary>Musím být členem Park Holiday?</summary>
-          <p>Ne. Dárkové poukazy nejsou vázány na členství v Park Holiday. Děti a junioři do 18 let zde mohou trénovat i bez členství. Pro dospělé nečleny společně vybereme jiný vhodný tenisový areál.</p>
-        </details>
-        <details>
-          <summary>Jak dlouho je poukaz platný?</summary>
-          <p>12 měsíců od vystavení.</p>
-        </details>
-        <details>
-          <summary>Jak poukaz obdržím?</summary>
-          <p>Po potvrzení poptávky a přijetí platby vám zašlu personalizovaný dárkový poukaz v PDF na e-mail.</p>
-        </details>
-        <details>
-          <summary>Jak si obdarovaný domluví trénink?</summary>
-          <p>Stačí mě kontaktovat a společně domluvíme vhodné místo a termín tréninku.</p>
-        </details>
-        <details>
-          <summary>Mohu objednat poukaz včetně pronájmu kurtu?</summary>
-          <p>Ano, kompletní poukaz včetně pronájmu kurtu je možné vystavit po individuální domluvě.</p>
-        </details>
       </div>
     </section>
   </main>
