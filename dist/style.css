@@ -60,7 +60,9 @@ nav a:hover, .header-contact:hover { color: var(--accent); }
 .eyebrow { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.25rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--clay); }
 .hero .dot, .contact .dot { background: var(--accent); }
-.lead { max-width: 410px; margin-block: 1.6rem 1.75rem; color: #f2e7dc; font-size: clamp(1rem, 1.65vw, 1.22rem); }
+.lead { max-width: 450px; margin-block: 1.6rem 1.75rem; padding-inline-start: 1.2em; color: #f2e7dc; font-size: clamp(1rem, 1.65vw, 1.22rem); }
+.lead li + li { margin-top: .3em; }
+.lead li::marker { color: var(--accent); }
 .button { min-height: 50px; display: inline-flex; gap: 1.3rem; align-items: center; justify-content: space-between; padding: .75rem 1.12rem; border: 1px solid transparent; border-radius: 3px; font: 700 .93rem/1.35 var(--body); text-decoration: none; cursor: pointer; }
 .button span { font-size: 1.12rem; }
 .primary { background: var(--accent); color: var(--dark); }
