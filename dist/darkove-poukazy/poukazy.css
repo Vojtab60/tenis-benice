@@ -54,7 +54,27 @@
 
 .voucher-options { background: #efe5d8; }
 .voucher-options h2, .voucher-order h2, .voucher-faq h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
-.voucher-options-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.voucher-categories { min-inline-size: 0; margin: 1.75rem 0 1.3rem; padding: 0; border: 0; }
+.voucher-categories legend { padding: 0; font-weight: 700; }
+.voucher-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-top: .5rem; }
+.voucher-category-grid label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 48px;
+  margin: 0;
+  padding: .7rem .85rem;
+  border: 1px solid #cbbbaa;
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.voucher-category-grid label:hover { border-color: var(--ink); }
+.voucher-category-grid label:has(:checked) { color: var(--paper); background: var(--dark); border-color: var(--dark); }
+.voucher-category-grid input, .voucher-checkbox input { flex: none; width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+.voucher-category-grid input:focus-visible { outline-color: currentColor; }
+.voucher-category-grid label:has(:checked) input:focus-visible { outline-color: var(--accent); }
+.voucher-options-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .voucher-option {
   display: flex;
   flex-direction: column;
@@ -66,6 +86,19 @@
 }
 .voucher-option p { flex: 1; margin-top: .8rem; }
 .voucher-option .button:focus-visible { outline-color: var(--clay); }
+.voucher-price {
+  margin-bottom: 1rem;
+  padding: .36rem .58rem .45rem;
+  border-radius: 3px;
+  color: var(--accent);
+  background: var(--dark);
+  font: 700 1.65rem/1 var(--display);
+  white-space: nowrap;
+}
+.voucher-court-terms { margin-top: 1.45rem; padding: clamp(1.2rem, 3vw, 2rem); border-left: 3px solid var(--clay); background: var(--paper); }
+.voucher-court-terms h3 { margin-bottom: .85rem; font-size: 1.75rem; }
+.voucher-court-terms p { max-width: 58rem; margin-bottom: .6rem; }
+.voucher-court-terms > p:last-child { margin-bottom: 0; }
 
 .voucher-order { color: var(--paper); background: var(--dark); }
 .voucher-order h2 { color: var(--accent); }
@@ -74,7 +107,9 @@
 .voucher-steps li { padding-inline-start: .3em; }
 .voucher-steps li + li { margin-top: .85rem; }
 .voucher-steps li::marker { color: var(--accent); font-weight: 700; }
-.voucher-validity { padding-top: 1rem; border-top: 1px solid #80665c; font-weight: 700; }
+.voucher-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 0; padding: 1.2rem 0 0; border-top: 1px solid #80665c; list-style: none; }
+.voucher-benefits li { display: flex; align-items: flex-start; gap: .55rem; font-size: .9rem; line-height: 1.4; }
+.voucher-benefits svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: var(--accent); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .voucher-form .optional { font-size: .85em; font-weight: 400; }
 .voucher-form select {
   width: 100%;
@@ -87,6 +122,16 @@
 }
 .voucher-form select:focus-visible { outline-color: var(--accent); outline-offset: 2px; }
 .voucher-custom { display: grid; }
+.voucher-checkbox { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
+.voucher-rental-note { margin: 0 0 .55rem; color: #e0d1c7; font-size: .87rem; }
+.voucher-summary { margin-top: 1.35rem; padding: clamp(.9rem, 2.4vw, 1.4rem); border: 1px solid #80665c; background: var(--dark); }
+.voucher-summary h4 { margin: 0 0 .75rem; font: 700 1.65rem/1.05 var(--display); }
+.voucher-summary dl { margin: 0; }
+.voucher-summary dl > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: .5rem; padding-block: .4rem; font-size: .88rem; }
+.voucher-summary dt { color: #e0d1c7; }
+.voucher-summary dd { margin: 0; overflow-wrap: anywhere; }
+.voucher-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .65rem; margin-top: .65rem; padding-top: .85rem; border-top: 1px solid #80665c; font-weight: 700; }
+.voucher-total strong { color: var(--accent); font: 700 1.65rem/1.1 var(--display); overflow-wrap: anywhere; }
 .voucher-form .button { justify-self: stretch; width: max-content; max-width: 100%; }
 
 .voucher-faq-list { max-width: 53rem; margin-top: 2rem; border-top: 1px solid var(--line); }
@@ -102,6 +147,9 @@
 @media (max-width: 760px) {
   .voucher-hero-grid, .voucher-order-grid { grid-template-columns: minmax(0, 1fr); }
   .voucher-preview { max-width: 39rem; }
+}
+@media (max-width: 640px) {
+  .voucher-category-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 380px) {
   .voucher-options-grid { grid-template-columns: minmax(0, 1fr); }
