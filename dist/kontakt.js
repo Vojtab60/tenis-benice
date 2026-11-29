@@ -1,3 +1,5 @@
+import { submitFormspree } from "./formspree.js";
+
 const form = document.querySelector("#poptavka");
 const nameField = form.elements.namedItem("jmeno");
 const messageField = form.elements.namedItem("zprava");
@@ -44,33 +46,12 @@ form.addEventListener("submit", async (event) => {
   showFormStatus("pending", "");
 
   try {
-    let response;
-    try {
-      response = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: data
-      });
-    } catch (error) {
-      console.warn("Formspree: odpověď se nepodařilo načíst.", error);
-      showFormStatus("unconfirmed", unconfirmedMessage);
+    const result = await submitFormspree(form, data);
+    if (result !== "success") {
+      showFormStatus(result, result === "unconfirmed" ? unconfirmedMessage : errorMessage);
       return;
     }
 
-    if (!response.ok) {
-      console.warn("Formspree: požadavek vrácen se stavem", response.status);
-      showFormStatus("error", errorMessage);
-      return;
-    }
-
-    const contentType = response.headers.get("content-type") || "";
-    if (response.redirected || contentType.includes("text/html")) {
-      console.warn("Formspree: neočekávaná odpověď.", response.status);
-      showFormStatus("unconfirmed", unconfirmedMessage);
-      return;
-    }
-
-    // Formspree confirms an AJAX submission with a successful HTTP status.
     showFormStatus("success", "Děkuji za poptávku! Ozvu se vám co nejdříve.");
     form.reset();
   } finally {

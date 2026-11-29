@@ -43,20 +43,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
-  <script src="kontakt.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script type="module" src="kontakt.js?v=8"></script>
   <script src="uvodni-video.js?v=2" defer></script>
 </head>
 <body>
   <div class="site-content">
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
-  <header class="header" id="nahoru">
+  <header class="header home-header" id="nahoru">
     <div class="wrap header-inner">
       <a class="brand" href="#nahoru"><span class="ball" aria-hidden="true"></span><span>Vojtěch Burian<small>Tenisové tréninky</small></span></a>
       <nav aria-label="Hlavní navigace">
         <a href="#o-mne">O mně</a>
         <a href="#treninky">Tréninky</a>
         <a href="#kde">Kde hraju</a>
+        <a href="darkove-poukazy/">Dárkové poukazy</a>
       </nav>
       <a class="header-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a>
     </div>
@@ -77,6 +78,18 @@
         <a class="button primary" href="#kontakt">Domluvit trénink <span aria-hidden="true">↗</span></a>
       </div>
       <button class="hero-video-toggle" type="button" aria-controls="uvodni-video" hidden>Přehrát video</button>
+    </section>
+
+    <section class="voucher-promo" aria-labelledby="voucher-promo-title">
+      <div class="wrap voucher-promo-inner">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Nově v nabídce</p>
+          <h2 id="voucher-promo-title">Darujte zážitek na kurtu.</h2>
+          <p class="intro">Překvapte své blízké dárkovým poukazem na tenisové tréninky. Originální dárek pro děti i dospělé, začátečníky i zkušené hráče.</p>
+          <a class="button primary" href="darkove-poukazy/">Prohlédnout dárkové poukazy <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="voucher-promo-mark" aria-hidden="true"><span class="ball"></span></div>
+      </div>
     </section>
 
     <section class="about section wrap" id="o-mne" aria-labelledby="about-title">

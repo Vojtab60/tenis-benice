@@ -113,6 +113,13 @@ address { margin-bottom: 1.25rem; font-style: normal; }
   font-size: .88rem;
   font-weight: 700;
 }
+.voucher-promo { padding-block: clamp(2.75rem, 5vw, 5rem); background: var(--clay); color: var(--paper); }
+.voucher-promo-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, .44fr); gap: 2rem; align-items: center; }
+.voucher-promo h2 { font-size: clamp(3rem, 5.8vw, 5rem); }
+.voucher-promo .dot { background: var(--accent); }
+.voucher-promo .intro { max-width: 40rem; }
+.voucher-promo-mark { display: grid; place-items: center; min-height: 12rem; border: 1px solid #f7f2e973; background: linear-gradient(90deg, transparent 49.8%, #f7f2e973 49.8% 50.2%, transparent 50.2%), linear-gradient(transparent 24.7%, #f7f2e973 24.7% 25.3%, transparent 25.3% 74.7%, #f7f2e973 74.7% 75.3%, transparent 75.3%); }
+.voucher-promo-mark .ball { scale: 2.5; }
 .contact { background: var(--dark); color: var(--paper); }
 .contact h2 { color: var(--accent); }
 .contact-links { display: grid; gap: .85rem; justify-items: start; }
@@ -145,6 +152,11 @@ footer { border-top: 1px solid #4d3b36; color: #ecded4; background: var(--dark);
 @media (max-width: 760px) {
   .about { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .about-photo { width: min(100%, 570px); }
+  .home-header .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .65rem; min-height: 0; padding-block: .8rem .45rem; }
+  .home-header .brand { grid-column: 1; grid-row: 1; justify-self: start; min-height: 44px; }
+  .home-header .header-contact { grid-column: 2; grid-row: 1; }
+  .home-header nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: .4rem; margin-left: 0; }
+  .home-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 640px) {
   .with-mobile-inquiry {
@@ -191,6 +203,8 @@ footer { border-top: 1px solid #4d3b36; color: #ecded4; background: var(--dark);
     font-size: clamp(.78rem, 2.4vw, .9rem);
   }
   .header-contact { gap: .35rem; padding: .45rem .55rem; }
+  .voucher-promo-inner { grid-template-columns: minmax(0, 1fr); }
+  .voucher-promo-mark { display: none; }
   h1 { font-size: clamp(2.5rem, 10.3vw, 4.25rem); }
   .hero-inner { min-height: 0; padding-block: 3.7rem 5.2rem; }
   .hero-video-toggle { bottom: .85rem; }
