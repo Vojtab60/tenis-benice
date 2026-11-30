@@ -22,21 +22,27 @@
   <title>Tenisové tréninky s Vojtou Burianem</title>
   <script>
     (() => {
-      // A fresh visit starts at the introduction, even when a shared URL includes a section.
+      // Keep the public contact link while opening other fresh visits at the introduction.
+      const opensAtContact = location.hash === "#kontakt";
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+      if (location.hash && !opensAtContact) history.replaceState(history.state, "", location.pathname + location.search);
 
       window.addEventListener("pageshow", (event) => {
         if (event.persisted) return;
 
-        const scrollToIntro = () => {
+        const scrollToEntry = () => {
+          if (opensAtContact && location.hash === "#kontakt") {
+            const target = document.querySelector("#poptavka:not([hidden])") || document.querySelector("#kontakt");
+            target.scrollIntoView({ block: "start", behavior: "instant" });
+            return;
+          }
           if (location.hash) return;
           window.scrollTo({ top: 0, left: 0, behavior: "instant" });
           document.querySelector(".site-content").scrollTo({ top: 0, left: 0, behavior: "instant" });
         };
 
-        scrollToIntro();
-        requestAnimationFrame(scrollToIntro);
+        scrollToEntry();
+        requestAnimationFrame(scrollToEntry);
       }, { once: true });
     })();
   </script>
