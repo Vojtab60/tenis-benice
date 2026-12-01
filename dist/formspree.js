@@ -23,5 +23,6 @@ export async function submitFormspree(form, data) {
   }
 
   // Formspree confirms an AJAX submission with a successful HTTP status.
+  form.dispatchEvent(new Event("inquiry:success", { bubbles: true }));
   return "success";
 }

@@ -50,10 +50,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=14">
-  <script type="module" src="kontakt.js?v=8"></script>
+  <script type="module" src="kontakt.js?v=9"></script>
   <script src="uvodni-video.js?v=2" defer></script>
+  <link rel="stylesheet" href="analytics/cookies.css">
+  <script type="module" src="analytics/consent.js"></script>
 </head>
-<body>
+<body data-analytics-page="home">
   <div class="site-content">
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <header class="header home-header" id="nahoru">
@@ -81,7 +83,7 @@
           <li>Jsem hlavní trenér v Parku Holiday.</li>
           <li>Po domluvě můžeme trénovat i jinde v okolí.</li>
         </ul>
-        <a class="button primary" href="#kontakt">Domluvit trénink <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="#kontakt" data-analytics-click="training_cta_click">Domluvit trénink <span aria-hidden="true">↗</span></a>
       </div>
       <button class="hero-video-toggle" type="button" aria-controls="uvodni-video" hidden>Přehrát video</button>
     </section>
@@ -160,7 +162,7 @@
             <a href="https://wa.me/420720035620">Napsat na WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <form id="poptavka" class="contact-form" action="https://formspree.io/f/mgakdqbj" method="post" aria-labelledby="poptavka-nadpis" hidden>
+        <form id="poptavka" class="contact-form" data-analytics-inquiry="training_inquiry" action="https://formspree.io/f/mgakdqbj" method="post" aria-labelledby="poptavka-nadpis" hidden>
           <h3 id="poptavka-nadpis">Poptávka tréninku</h3>
           <label for="jmeno">Vaše jméno</label>
           <input name="jmeno" id="jmeno" autocomplete="name" maxlength="100" required>
@@ -179,11 +181,18 @@
     </section>
   </main>
   <footer>
-    <div class="wrap footer-inner"><span>Vojtěch Burian · Praha-Benice</span><a href="#nahoru">Zpět nahoru ↑</a></div>
+    <div class="wrap footer-inner">
+      <span>Vojtěch Burian · Praha-Benice</span>
+      <div class="footer-tools">
+        <a href="soukromi/">Soukromí a cookies</a>
+        <button type="button" class="footer-cookie-settings" data-cookie-settings hidden>Nastavení cookies</button>
+        <a href="#nahoru">Zpět nahoru ↑</a>
+      </div>
+    </div>
   </footer>
   </div>
   <div class="mobile-inquiry" hidden>
-    <a class="button primary" href="#kontakt">Domluvit trénink <span aria-hidden="true">↗</span></a>
+    <a class="button primary" href="#kontakt" data-analytics-click="training_cta_click">Domluvit trénink <span aria-hidden="true">↗</span></a>
   </div>
 </body>
 </html>

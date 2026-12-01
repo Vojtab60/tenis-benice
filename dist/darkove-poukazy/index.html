@@ -24,8 +24,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=14">
   <link rel="stylesheet" href="poukazy.css?v=4">
+  <link rel="stylesheet" href="../analytics/cookies.css">
+  <script type="module" src="../analytics/consent.js"></script>
 </head>
-<body>
+<body data-analytics-page="vouchers">
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <header class="header" id="nahoru">
     <div class="wrap header-inner">
@@ -45,7 +47,7 @@
           <h1 id="voucher-title">Darujte tenis.<br><em>Darujte zážitek.</em></h1>
           <p class="intro">Dárkový poukaz na tenisové tréninky je ideálním dárkem k narozeninám, Vánocům nebo jakékoliv jiné příležitosti. Počet tréninků si můžete zvolit podle vlastního přání.</p>
           <p>Tenisové tréninky v Benicích, Praze, Říčanech a okolí.</p>
-          <a class="button outline" id="objednavka" href="mailto:vojta.burian@gmail.com?subject=Popt%C3%A1vka%20d%C3%A1rkov%C3%A9ho%20poukazu">Poptat dárkový poukaz <span aria-hidden="true">↗</span></a>
+          <a class="button outline" id="objednavka" data-analytics-click="voucher_cta_click" href="mailto:vojta.burian@gmail.com?subject=Popt%C3%A1vka%20d%C3%A1rkov%C3%A9ho%20poukazu">Poptat dárkový poukaz <span aria-hidden="true">↗</span></a>
         </div>
 
         <figure class="voucher-preview" aria-labelledby="voucher-caption">
@@ -75,7 +77,14 @@
   </main>
 
   <footer>
-    <div class="wrap footer-inner"><span>Vojtěch Burian · Praha-Benice</span><a href="#nahoru">Zpět nahoru ↑</a></div>
+    <div class="wrap footer-inner">
+      <span>Vojtěch Burian · Praha-Benice</span>
+      <div class="footer-tools">
+        <a href="../soukromi/">Soukromí a cookies</a>
+        <button type="button" class="footer-cookie-settings" data-cookie-settings hidden>Nastavení cookies</button>
+        <a href="#nahoru">Zpět nahoru ↑</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

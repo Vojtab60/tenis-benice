@@ -1,0 +1,59 @@
+.footer-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.footer-cookie-settings, .cookie-settings-link {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.cookie-banner, .cookie-preferences {
+  color: var(--paper);
+  background: var(--dark);
+  border: 1px solid #80665c;
+  box-shadow: 0 12px 35px #20181740;
+}
+.cookie-banner {
+  position: fixed;
+  z-index: 8;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  display: grid;
+  gap: .8rem;
+  width: min(28rem, calc(100% - 2rem));
+  padding: .95rem 1.1rem;
+}
+.cookie-heading { margin: 0 0 .25rem; color: var(--accent); font: 700 1.45rem/1.05 var(--display); }
+.cookie-banner p:not(.cookie-heading) { margin: 0; font-size: .83rem; line-height: 1.45; }
+.cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .55rem; }
+.cookie-actions .button {
+  justify-content: center;
+  min-height: 42px;
+  padding: .5rem;
+  color: var(--paper);
+  border-color: var(--accent);
+  background: transparent;
+  text-align: center;
+  font-size: .83rem;
+}
+.cookie-actions .button:hover { color: var(--dark); background: var(--accent); }
+.cookie-settings-link { grid-column: 1 / -1; justify-self: center; min-height: 34px; font-size: .82rem; }
+.cookie-preferences { width: min(28rem, calc(100% - 2rem)); max-height: 90dvh; padding: 1.2rem; }
+.cookie-preferences::backdrop { background: #20181796; }
+.cookie-preferences h2 { margin: 0 0 .75rem; color: var(--accent); font-size: 2rem; }
+.cookie-preferences p { font-size: .9rem; }
+.cookie-analytics-setting { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.cookie-analytics-setting label { margin: .4rem 0; }
+.cookie-analytics-setting input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.privacy-copy { max-width: 52rem; }
+.privacy-copy h1 { margin-bottom: 1.25rem; font-size: clamp(3.35rem, 8vw, 6rem); }
+.privacy-copy h2 { margin-block: 1.65rem .7rem; font-size: 2rem; }
+.privacy-copy a { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .footer-inner { flex-wrap: wrap; padding-block: .8rem; }
+  .cookie-banner { right: 1rem; }
+  .with-mobile-inquiry:not(.inquiry-at-contact) .cookie-banner {
+    bottom: calc(var(--mobile-inquiry-height) + .5rem);
+  }
+}

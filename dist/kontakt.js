@@ -1,4 +1,4 @@
-import { submitFormspree } from "./formspree.js";
+import { submitFormspree } from "./formspree.js?v=2";
 
 const form = document.querySelector("#poptavka");
 const nameField = form.elements.namedItem("jmeno");
