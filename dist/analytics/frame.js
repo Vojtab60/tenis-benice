@@ -34,9 +34,7 @@ window.startAnalytics = (pageKey) => {
   window[disableKey] = false;
   gtag("consent", "default", consentDefaults);
   gtag("consent", "update", { ...consentDefaults, analytics_storage: "granted" });
-  gtag("set", { ...configuration, send_page_view: false });
-  gtag("js", new Date());
-  gtag("config", measurementId, {
+  const settings = {
     ...configuration,
     send_page_view: false,
     allow_google_signals: false,
@@ -45,7 +43,10 @@ window.startAnalytics = (pageKey) => {
     cookie_expires: 180 * 24 * 60 * 60,
     cookie_update: false,
     cookie_flags: "SameSite=Lax;Secure"
-  });
+  };
+  gtag("set", settings);
+  gtag("js", new Date());
+  gtag("config", measurementId, settings);
 
   // This document contains no links, forms, or visitor-supplied URLs.
   tag = document.createElement("script");

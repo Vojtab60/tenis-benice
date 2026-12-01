@@ -2,7 +2,7 @@ const preferenceKey = "tenisburian.cookie-choice.v1";
 const preferenceLifetime = 180 * 24 * 60 * 60 * 1000;
 const pageKey = document.body.dataset.analyticsPage;
 const privacyUrl = new URL("../soukromi/", import.meta.url).href;
-const framesrc = new URL("frame.html", import.meta.url);
+const framesrc = new URL("frame.html?v=2", import.meta.url);
 const inquiryEvents = new Set(["training_inquiry", "voucher_inquiry"]);
 const ctaEvents = new Set(["training_cta_click", "voucher_cta_click"]);
 
@@ -64,7 +64,11 @@ function allowed() {
 
 function clearAnalyticsCookies() {
   for (const name of ["_ga", "_ga_JJF0F4W7H2"]) {
-    document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
+    const expired = `${name}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
+    document.cookie = expired;
+    if (location.hostname === "tenisburian.cz" || location.hostname === "www.tenisburian.cz") {
+      document.cookie = `${expired}; Domain=tenisburian.cz`;
+    }
   }
 }
 
@@ -83,7 +87,9 @@ function stopAnalytics(clearCookies = false) {
 function startAnalytics() {
   if (frame) return;
   const entry = document.createElement("iframe");
-  entry.hidden = true;
+  entry.className = "analytics-frame";
+  entry.setAttribute("aria-hidden", "true");
+  entry.tabIndex = -1;
   entry.title = "Měření návštěvnosti";
   entry.referrerPolicy = "no-referrer";
   entry.src = framesrc.href;
